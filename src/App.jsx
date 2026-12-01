@@ -17,6 +17,7 @@ function App() {
         </div>
         <div>
           <h1>Ciao Mirella!</h1>
+          <h2>Siamo live</h2>
           <p>
             Questo è il tuo sito!
             <span> per ora... </span>
