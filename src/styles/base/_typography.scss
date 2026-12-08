@@ -1,0 +1,120 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/functions' as *;
+
+@font-face {
+    font-family: "Cormorant Unicase";
+    src: url('../../assets/fonts/CormorantUnicase-Regular.ttf') format('truetype');
+}
+
+@font-face {
+    font-family: "Cormorant Garamond";
+    src: url('../../assets/fonts/CormorantGaramond-Regular.ttf') format('truetype');
+}
+
+@font-face {
+    font-family: "Alexandria";
+    src: url('../../assets/fonts/Alexandria-Regular.ttf') format('truetype');
+}
+
+@font-face {
+    font-family: "Billa Mount";
+    src: url('../../assets/fonts/BillaMount-Regular.ttf') format('truetype');
+}
+
+// 1. Font Stacks (usa sempre apici singoli per i nomi dei font)
+$cormorant-unicase: 'Cormorant Unicase', Georgia, serif;
+$cormorant: 'Cormorant Garamond', Georgia, serif;
+$alexandria: 'Alexandria', sans-serif;
+$billa-mount: 'Billa Mount', sans-serif;
+
+// 2. Pesi dei font
+$weight-regular: 400;
+$weight-medium: 500;
+$weight-bold: 700;
+
+
+h1,
+.h1 {
+    font-family: $cormorant;
+    font-size: $h1;
+    font-weight: 400;
+    line-height: torem(64);
+}
+
+.h1-unicase {
+    @extend .h1;
+    font-family: $cormorant-unicase;
+    line-height: torem(64);
+}
+
+h2,
+.h2 {
+    font-family: $cormorant;
+    font-size: $h2;
+    font-weight: 400;
+    line-height: torem(48);
+}
+
+h3,
+.h3 {
+    font-family: $cormorant;
+    font-size: $h3;
+    font-weight: 400;
+    line-height: torem(28);
+}
+
+.h3-billa-mount {
+    @extend .h3;
+    font-family: $billa-mount;
+}
+
+.h2-unicase {
+    @extend .h2;
+    font-family: $cormorant-unicase;
+    line-height: torem(48);
+}
+
+p,
+.body {
+    font-family: $alexandria;
+    font-size: $body;
+    font-weight: 400;
+    line-height: torem(26);
+}
+
+.body-big {
+    @extend .body;
+    font-size: $body-big;
+    line-height: torem(28);
+}
+
+.body-light {
+    @extend .body;
+    font-weight: 300;
+    letter-spacing: 0.96px;
+}
+
+.body-big-light {
+    @extend .body-big;
+    font-weight: 300;
+}
+
+.body-cormorant {
+    @extend .body;
+    font-family: $cormorant;
+}
+
+.body-big-cormorant {
+    @extend .body-big;
+    font-family: $cormorant;
+}
+
+.body-cormorant-unicase {
+    @extend .body;
+    font-family: $cormorant-unicase;
+}
+
+.body-big-cormorant-unicase {
+    @extend .body-big;
+    font-family: $cormorant-unicase;
+}

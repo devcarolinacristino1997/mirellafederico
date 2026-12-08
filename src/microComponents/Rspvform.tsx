@@ -1,4 +1,5 @@
 import FormGroup from './FormGroup';
+import Button from './Button/Button';
 
 function Rspvform() {
     return (
@@ -21,7 +22,7 @@ function Rspvform() {
 
                 <FormGroup type="checkbox" labelContent="Cliccando la checkbox e inviando il form confermo la partecipazione al matrimonio" name="consent" required={true} />
 
-                <button type="submit">Conferma</button>
+                <Button message="Conferma" customClass="--primary" />
 
             </form>
         </div>
