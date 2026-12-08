@@ -1,6 +1,6 @@
 import Address from "../microComponents/Address";
-import churchImage from "../assets/chiesa.jpg";
-import receptionImage from "../assets/location.png";
+import churchImage from "../assets/images/chiesa.jpg";
+import receptionImage from "../assets/images/location.png";
 
 
 interface TextImageProps {
