@@ -1,5 +1,5 @@
 import styles from './Header.module.scss'
-import { useEffect, useRef, useState } from 'react'
+import { useRef } from 'react'
 import closeIcon from '../../assets/icons/close.svg'
 
 function Header() {
