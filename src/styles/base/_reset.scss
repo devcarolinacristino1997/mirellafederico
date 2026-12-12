@@ -31,7 +31,8 @@ dd {
 body {
   font-size: $body;
   font-family: $alexandria;
-  color: $dark;
+  color: $muted;
+  overflow-x: hidden;
 }
 
 ul,

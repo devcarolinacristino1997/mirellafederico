@@ -1,0 +1,163 @@
+@use '../../styles/abstracts' as *;
+@use '../../styles/base' as *;
+
+
+header.header {
+    padding: $x6;
+    @include flex(row, space-between, center);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background-color: $canvas;
+
+    @media (min-width: $desktop) {
+        @include flex(column, center, center, $x5);
+        padding: $x5 $x8;
+    }
+
+    .container {
+        height: 100vh;
+        width: 100vw;
+        max-width: none;
+        max-height: none;
+        position: fixed;
+        inset: 0;
+        margin: 0;
+        padding: $x8;
+        border: none;
+        opacity: 0;
+        background-color: transparent;
+        transform: translateY($x2);
+        transition:
+            opacity 0.3s ease-in-out,
+            transform 0.3s ease-in-out,
+            display 0.5s allow-discrete,
+            overlay 0.5s allow-discrete;
+
+        nav{
+            width: 100%;
+            opacity: 0;
+            transition: opacity 0.2s ease-in-out;
+
+            ul {
+                width: 100%;
+                @include flex(column, center, flex-start, $x8);
+    
+                li a {
+                    text-transform: lowercase;
+                    @include h2-unicase;
+                    color: $muted;
+                    transition: all 0.2s ease-in-out;
+                    
+                    &:hover, &:focus, &:active {
+                        transition: all 0.2s ease-in-out;
+                        @include h1-unicase;
+                        color: $muted;
+                    }
+                }
+            }
+        }
+
+
+        .close {
+            position: absolute;
+            top: $x8;
+            right: $x8;
+            height: $x6;
+            width: $x6;
+        }
+
+        &::backdrop {
+            background-color: $light;
+            clip-path: circle(0 at calc(100% - $x6) $x16);
+            transition:
+                clip-path 0.5s ease-in-out,
+                display 0.5s allow-discrete,
+                overlay 0.5s allow-discrete;
+        }
+
+        &[open] {
+            @include flex(column, center, center);
+            opacity: 1;
+            transform: translateY(0);
+
+            nav {
+                opacity: 1;
+                transition-delay: 0.2s;
+            }
+
+            &::backdrop {
+                clip-path: circle(150vmax at calc(100% - $x6) $x16);
+            }
+        }
+
+        @starting-style {
+            &[open] {
+                opacity: 0;
+                transform: translateY($x2);
+            }
+
+            &[open] nav {
+                opacity: 0;
+            }
+
+            &[open]::backdrop {
+                clip-path: circle(0 at calc(100% - $x6) $x16);
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            &,
+            nav,
+            &::backdrop {
+                transition-duration: 0.01ms;
+                transition-delay: 0ms;
+            }
+        }
+    }
+
+    .menu {
+        font-family: $cormorant-unicase;
+        font-size: $h3;
+
+        @media (min-width: $desktop) {
+            display: none;
+        }
+    }
+    .nav {
+        display: none;
+
+        @media (min-width: $desktop) {
+            display: block;
+            width: 100%;
+            ul {
+                @include flex(row, center, center, $x8);
+                li a {
+                    @include body-light;
+                    &:hover {
+                        font-weight: $weight-regular;
+                    }
+                }
+            }    
+        }
+    }
+}
+
+/* reads the url hash and applies styles to the corresponding navigation link */
+/* desktop */
+:global(body:has(#ceremony:target)) .nav a[href="#ceremony"],
+:global(body:has(#reception:target)) .nav a[href="#reception"],
+:global(body:has(#weddinglist:target)) .nav a[href="#weddinglist"],
+:global(body:has(#rspv:target)) .nav a[href="#rspv"],
+:global(body:has(#contacts:target)) .nav a[href="#contacts"] {
+    font-weight: $weight-regular;
+}
+
+/* mobile */
+:global(body:has(#ceremony:target)) .container a[href="#ceremony"],
+:global(body:has(#reception:target)) .container a[href="#reception"],
+:global(body:has(#weddinglist:target)) .container a[href="#weddinglist"],
+:global(body:has(#rspv:target)) .container a[href="#rspv"],
+:global(body:has(#contacts:target)) .container a[href="#contacts"] {
+    @include h1-unicase;
+}

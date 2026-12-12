@@ -1,25 +1,5 @@
 @use './functions' as *;
 
-// Colors
-$dark: #573c30;
-$light: #d3c7a9;
-$background: #dddfd9;
-$primary: #573c30;
-$secondary: #d3c7a9;
-$canvas: #f7f3eb;
-$muted: #78685c;
-$border: #d8cdbc;
-$surface: #fffcf6;
-$inset: #ede5d7;
-$disabled-surface: #e4ded3;
-$disabled-text: #918578;
-$success-surface: #f0f7f0;
-$success: #6f8a6f;
-$error-surface: #f4e5dd;
-$error: #944d3e;
-$accent-green: #384838;
-$success-text: $accent-green;
-
 // Font stacks
 $cormorant-unicase: 'Cormorant Unicase', Georgia, serif;
 $cormorant: 'Cormorant Garamond', Georgia, serif;
@@ -27,21 +7,26 @@ $alexandria: 'Alexandria', sans-serif;
 $billa-mount: 'Billa Mount', sans-serif;
 
 // Media queries
-$desktop: 1024px;
+$desktop: 728px;
 
 // Spacings
-$x1: 7px;
-$x2: 14px;
-$x3: 21px;
-$x5: 35px;
-$x8: 56px;
-$x13: 91px;
-$x21: 147px;
-$x34: 238px;
-$x55: 385px;
 
-$h1: torem(56);
-$h2: torem(36);
-$h3: torem(24);
-$body: torem(16);
-$body-big: torem(18);
+$x1: rem(4);
+$x2: rem(8);
+$x3: rem(12);
+$x4: rem(16);
+$x5: rem(20);
+$x6: rem(24);
+$x8: rem(32);
+$x10: rem(40);
+$x12: rem(48);
+$x16: rem(64);
+$x20: rem(80);
+$x30: rem(120);
+$x40: rem(160);
+
+$h1: rem(56);
+$h2: rem(36);
+$h3: rem(24);
+$body: rem(16);
+$body-big: rem(18);

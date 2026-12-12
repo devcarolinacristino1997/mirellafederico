@@ -1,3 +1,5 @@
+import styles from './Button.module.scss'
+
 interface ButtonProps {
     message: string;
     customClass?: string;
@@ -5,7 +7,7 @@ interface ButtonProps {
 
 function Button({ message, customClass }: ButtonProps) {
     return (
-        <button className={`button ${customClass || ''}`}>
+        <button className={[styles.button, customClass && styles[customClass]].filter(Boolean).join(' ')}>
             {message}
         </button>
     )

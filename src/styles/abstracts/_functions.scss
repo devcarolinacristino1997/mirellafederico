@@ -1,7 +1,3 @@
 @function rem($px) {
   @return calc($px / 16 * 1rem);
 }
-
-@function torem($px) {
-  @return rem($px);
-}

@@ -1,6 +1,8 @@
 
-button.button{
-    &.--primary{
+@use '../../styles/abstracts' as *;
+
+button.button {
+    &.--primary {
         background: $dark;
     }
 }
