@@ -3,7 +3,9 @@
 
 button.button {
     &.primary {
+        height: rem(56);
         background: $dark;
+        color: $canvas;
     }
 
     &.discover{

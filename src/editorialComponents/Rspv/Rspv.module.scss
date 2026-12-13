@@ -1,0 +1,21 @@
+@use '../../styles/abstracts' as *;
+
+.rspv {
+    padding: $x20 $x5;
+    @include flex(column, center, center, $x10);
+
+    @media (min-width: $desktop) {
+        padding: $x20;
+        @include flex(row, space-between, flex-start);
+    }
+
+    .wrapper {
+        @media (min-width: $desktop) {
+            flex-basis: 30%;
+        }
+    }
+
+    &>p {
+        margin-bottom: $x10;
+    }
+}

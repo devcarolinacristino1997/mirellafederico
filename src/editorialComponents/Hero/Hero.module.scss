@@ -1,6 +1,5 @@
 @use '../../styles/abstracts' as *;
 
-
 .hero {
     @include adaptive-height;
     width: 100vw;

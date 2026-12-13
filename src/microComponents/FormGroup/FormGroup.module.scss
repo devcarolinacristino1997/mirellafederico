@@ -1,0 +1,68 @@
+@use '../../styles/abstracts' as *;
+
+.formgroup {
+    @include flex(column, flex-start, flex-start, $x2);
+    width: 100%;
+    flex-basis: 100%;
+    grid-column: 1 / -1;
+
+    input,
+    textarea {
+        height: rem(56);
+        padding: 0 $x2;
+        align-self: stretch;
+        border: 1px solid $border;
+        background: $surface;
+        width: 100%;
+    }
+
+    textarea {
+        height: rem(112);
+        padding: $x4;
+    }
+
+    &:has([type="checkbox"]) {
+        @include flex(row-reverse, center, center, $x3);
+
+        @media (min-width: $desktop) {
+            gap: $x8;
+        }
+
+        input {
+            height: 1px;
+            width: 1px;
+            position: relative;
+
+            &:before {
+                content: '';
+                height: rem(20);
+                width: rem(20);
+                border-radius: 0;
+                padding: 0;
+                background: $surface;
+                border: rem(1) solid $border;
+                position: absolute;
+                z-index: 2;
+                top: rem(-1);
+                left: rem(-1);
+            }
+
+            &:checked {
+                &::after {
+                    content: '';
+                    height: rem(10);
+                    width: rem(10);
+                    position: absolute;
+                    background: $dark;
+                    z-index: 3;
+                    top: rem(4);
+                    left: rem(4);
+                }
+            }
+        }
+    }
+}
+
+.formgroup.small {
+    grid-column: auto;
+}
