@@ -24,6 +24,13 @@
     }
 }
 
+@mixin min-height-adaptive{
+    min-height: calc(100dvh - $header-height-mobile);
+    @media (min-width: $desktop) {
+        min-height: calc(100dvh - $header-height);
+    }
+}
+
 @mixin h1 {
     font-family: $cormorant;
     font-size: $h1;

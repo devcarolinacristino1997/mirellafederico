@@ -78,3 +78,23 @@ p,
         text-align: center;
     }
 }
+
+
+.light{
+    font-weight: $weight-light;
+}
+.regular{
+    font-weight: $weight-regular;
+}
+.medium{
+    font-weight: $weight-medium;
+}
+.bold{
+    font-weight: $weight-bold;
+}
+.uppercase{
+    text-transform: uppercase;
+}
+.underline{
+    text-decoration: underline;
+}

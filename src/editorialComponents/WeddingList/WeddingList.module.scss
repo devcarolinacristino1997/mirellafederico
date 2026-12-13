@@ -1,0 +1,29 @@
+@use '../../styles/abstracts' as *;
+
+.weddinglist {
+    padding: $x20 $x5;
+    @include min-height-adaptive;
+
+    @media (min-width: $desktop) {
+        padding: $x20;
+        @include flex(column, center, center);
+    }
+    .wrapper{
+        @media (min-width: $desktop) {
+            width: 55%;
+        }
+    }
+    h2 {
+        margin-bottom: $x8;
+    }
+
+    .info {
+        margin-top: $x30;
+        text-align: left;
+    }
+
+    .copy{
+        @include flex(row, flex-start, center, $x2);
+        margin-top: $x2;
+    }
+}

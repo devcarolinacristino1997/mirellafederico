@@ -1,7 +1,7 @@
 @use '../../styles/abstracts' as *;
 
 .countdown{
-    @include adaptive-height;
+    @include min-height-adaptive;
     @include flex(column, center, center, $x12);
     padding: $x20 $x5 $x30;
     
