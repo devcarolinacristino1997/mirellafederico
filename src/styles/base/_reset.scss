@@ -26,6 +26,7 @@ blockquote,
 dl,
 dd {
   margin: 0;
+  overflow: visible;
 }
 
 body {
@@ -66,21 +67,22 @@ select {
 }
 
 button {
-  border: 0;
+  border: none;
   padding: 0;
   background: none;
   cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
 }
 
 a {
-  color: inherit;
+  color: $muted;
   text-decoration: none;
   display: block;
+  -webkit-tap-highlight-color: transparent;
 }
 
 :focus-visible {
-  outline: 2px solid currentColor;
-  outline-offset: 3px;
+  outline: none;
 }
 
 #root {

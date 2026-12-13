@@ -3,7 +3,7 @@
 function CountDown() {
     return (
         <>
-            <section className="countdown">
+            <section className="countdown" id="countdown">
                 <h2>Non vediamo l'ora!</h2>
                 <p>We are so excited to celebrate this special moment in our lives with our closest family and friends.</p>
                 <div className="wrapper">

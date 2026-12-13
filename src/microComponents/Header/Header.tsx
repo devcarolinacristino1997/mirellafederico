@@ -31,7 +31,7 @@ function Header() {
                     aria-label="Chiudi menu"
                     onClick={closeMenu}
                 >
-                    <img src={closeIcon} alt="" />
+                    <img src={closeIcon} alt="icona chiudi menu" />
                 </button>
                 <nav aria-label="Navigazione mobile">
                     <ul>

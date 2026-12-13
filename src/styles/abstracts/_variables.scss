@@ -24,9 +24,16 @@ $x16: rem(64);
 $x20: rem(80);
 $x30: rem(120);
 $x40: rem(160);
+$x45: rem(180);
 
 $h1: rem(56);
 $h2: rem(36);
 $h3: rem(24);
 $body: rem(16);
-$body-big: rem(18);
+$body-l: rem(18);
+$body-xl: rem(24);
+
+$weight-light: 300;
+$weight-regular: 400;
+$weight-medium: 500;
+$weight-bold: 700;

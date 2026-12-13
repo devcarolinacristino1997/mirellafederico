@@ -1,6 +1,6 @@
 
-import CountDown from '../editorialComponents/CountDown';
-import Hero from '../editorialComponents/Hero';
+import CountDown from '../editorialComponents/Countdown/CountDown';
+import Hero from '../editorialComponents/Hero/Hero';
 import TextImage from '../editorialComponents/TextImage';
 import WeddingList from '../editorialComponents/WeddingList';
 import Rspv from '../editorialComponents/Rspv';

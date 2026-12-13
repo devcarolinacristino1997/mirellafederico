@@ -2,7 +2,16 @@
 @use '../../styles/abstracts' as *;
 
 button.button {
-    &.--primary {
+    &.primary {
         background: $dark;
+    }
+
+    &.discover{
+        @include body-light;
+        color: $light;
+        padding: 0 $x6;
+        @include flex(column, center, center, $x2);
+        position: absolute;
+        bottom: 24px;
     }
 }

@@ -1,7 +1,107 @@
+@use './functions' as *;
+@use './variables' as *;
+
 @mixin flex($dir: row, $justify: center, $align: center, $gap: 0) {
   display: flex;
   flex-direction: $dir;
   justify-content: $justify;
   align-items: $align;
   gap: $gap;
+}
+
+@mixin h1 {
+    font-family: $cormorant;
+    font-size: $h1;
+    font-weight: $weight-light;
+    line-height: rem(64);
+}
+
+@mixin h1-unicase {
+    @include h1;
+    font-family: $cormorant-unicase;
+    line-height: rem(64);
+}
+
+@mixin h1-billa-mount {
+    font-size: rem(26);
+    font-family: $billa-mount;
+    line-height: normal;
+}
+
+@mixin h2 {
+    font-family: $cormorant;
+    font-size: $h2;
+    font-weight: $weight-light;
+    line-height: rem(48);
+}
+
+@mixin h2-unicase {
+    @include h2;
+    font-family: $cormorant-unicase;
+    line-height: rem(48);
+}
+
+@mixin h3 {
+    font-family: $cormorant;
+    font-size: $h3;
+    font-weight: $weight-light;
+    line-height: rem(28);
+}
+
+@mixin h3-unicase {
+    @include h3;
+    font-family: $cormorant-unicase;
+}
+
+@mixin h3-billa-mount {
+    @include h3;
+    font-family: $billa-mount;
+}
+
+@mixin body {
+    font-family: $alexandria;
+    font-size: $body;
+    font-weight: $weight-light;
+    line-height: rem(26);
+}
+
+@mixin body-l {
+    @include body;
+    font-size: $body-l;
+    line-height: rem(28);
+}
+
+@mixin body-light {
+    @include body;
+    letter-spacing: 0.96px;
+}
+
+@mixin body-l-light {
+    @include body-l;
+}
+
+@mixin body-cormorant {
+    @include body;
+    font-family: $cormorant;
+}
+
+@mixin body-l-cormorant {
+    @include body-l;
+    font-family: $cormorant;
+}
+
+@mixin body-cormorant-unicase {
+    @include body;
+    font-family: $cormorant-unicase;
+}
+
+@mixin body-l-cormorant-unicase {
+    @include body-l;
+    font-family: $cormorant-unicase;
+}
+
+@mixin body-xl {
+    font-family: $cormorant;
+    font-size: $body-xl;
+    text-transform: uppercase;
 }
