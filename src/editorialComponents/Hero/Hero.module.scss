@@ -1,15 +1,16 @@
 @use '../../styles/abstracts' as *;
 
 
-.hero{
-    height: calc(100vh - rem(141));
+.hero {
+    /* Altezza dinamica reale su Android e iOS (si adatta da sola alle barre) */
+    height: calc(100dvh - $header-height-mobile);
     width: 100vw;
     @include flex(column, center, center, $x6);
     position: relative;
     padding: 0 $x8 $x45 $x8;
 
     @media (min-width: $desktop) {
-        height: calc(100vh - rem(180));
+        height: calc(100dvh - $header-height-mobile);
     }
 
     & > * {
