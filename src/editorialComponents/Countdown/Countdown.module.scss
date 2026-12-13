@@ -1,0 +1,15 @@
+@use '../../styles/abstracts' as *;
+
+.countdown{
+    @include adaptive-height;
+    @include flex(column, center, center, $x12);
+    padding: $x20 $x5 $x30;
+    
+    @media (min-width: $desktop) {
+        padding: $x20;
+    }
+    
+    .texts{
+        @include flex(column, center, center, $x3);
+    }
+}

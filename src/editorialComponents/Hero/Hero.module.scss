@@ -2,20 +2,11 @@
 
 
 .hero {
-    /* Altezza dinamica reale su Android e iOS (si adatta da sola alle barre) */
-    height: calc(100dvh - $header-height-mobile);
+    @include adaptive-height;
     width: 100vw;
     @include flex(column, center, center, $x6);
     position: relative;
     padding: 0 $x8 $x45 $x8;
-
-    @media (min-width: $desktop) {
-        height: calc(100dvh - $header-height-mobile);
-    }
-
-    & > * {
-        text-align: center;
-    }
 
     h2{
         font-family: $billa-mount;
@@ -23,10 +14,6 @@
         font-weight: 400;
         line-height: 150%;
         letter-spacing: rem(1);
-    }
-
-    p{
-        @include body-xl; 
     }
 
     picture{

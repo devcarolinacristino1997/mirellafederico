@@ -1,11 +1,13 @@
-
+import styles from './Countdown.module.scss'
 
 function CountDown() {
     return (
         <>
-            <section className="countdown" id="countdown">
-                <h2>Non vediamo l'ora!</h2>
-                <p>We are so excited to celebrate this special moment in our lives with our closest family and friends.</p>
+            <section className={`${styles.countdown} tac`} id="countdown">
+                <div className={styles.texts}>
+                    <h2 className={`${styles.title} h1-unicase`}>Non vediamo l'ora!</h2>
+                    <p className="body-xl">We are so excited to celebrate this special moment in our lives with our closest family and friends.</p>
+                </div>
                 <div className="wrapper">
                     <div className="countdown-item">
                         <CountdownItems />

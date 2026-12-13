@@ -36,9 +36,9 @@ function Hero() {
 
     return (
         <>
-            <section ref={heroRef} className={styles.hero} id="hero">
+            <section ref={heroRef} className={`${styles.hero} tac`} id="hero">
                 <h2>Il piacere di ritrovarsi</h2>
-                <p>Siamo felici di condividere con voi questa occasione.</p>
+                <p className="body-xl">Siamo felici di condividere con voi questa occasione.</p>
                 <picture>
                     <img src={heroImage} alt="Mirella e Federico" />
                 </picture>

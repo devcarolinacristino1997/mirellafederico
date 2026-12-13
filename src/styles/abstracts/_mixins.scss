@@ -9,6 +9,14 @@
   gap: $gap;
 }
 
+@mixin adaptive-height {
+    /* dvh Altezza dinamica si adatta da sola alle barre di navigazione */
+    height: calc(100dvh - $header-height-mobile);
+    @media (min-width: $desktop) {
+        height: calc(100dvh - $header-height);
+    }
+}
+
 @mixin h1 {
     font-family: $cormorant;
     font-size: $h1;

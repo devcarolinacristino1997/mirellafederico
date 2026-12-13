@@ -71,3 +71,10 @@ p,
 .body-xl{
     @include body-xl;
 }
+
+.tac {
+    
+    & > * {
+        text-align: center;
+    }
+}
