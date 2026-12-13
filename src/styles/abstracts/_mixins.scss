@@ -1,17 +1,24 @@
 @use './functions' as *;
 @use './variables' as *;
 
-@mixin flex($dir: row, $justify: center, $align: center, $gap: 0) {
+@mixin flex($dir: row, $justify: center, $align: center, $gap: 0, $wrap: nowrap) {
   display: flex;
   flex-direction: $dir;
   justify-content: $justify;
   align-items: $align;
   gap: $gap;
+  flex-wrap: $wrap;
 }
 
 @mixin adaptive-height {
     /* dvh Altezza dinamica si adatta da sola alle barre di navigazione */
     height: calc(100dvh - $header-height-mobile);
+    @media (min-width: $desktop) {
+        height: calc(100dvh - $header-height);
+    }
+}
+
+@mixin adaptive-height-desktop-only {
     @media (min-width: $desktop) {
         height: calc(100dvh - $header-height);
     }

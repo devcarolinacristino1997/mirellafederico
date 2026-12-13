@@ -1,6 +1,8 @@
-import Address from "../microComponents/Address";
-import churchImage from "../assets/images/chiesa.jpg";
-import receptionImage from "../assets/images/location.png";
+import styles from './TextImage.module.scss'
+import Picture from '../../microComponents/Picture/Picture'
+import Address from "../../microComponents/Address/Address";
+import churchImage from "../../assets/images/chiesa.jpg";
+import receptionImage from "../../assets/images/location.png";
 
 
 interface TextImageProps {
@@ -26,7 +28,7 @@ function TextImage({ location }: TextImageProps) {
     let values: TextImageContent;
     if (isCeremony) {
         values = {
-            title: "La Cerimonia",
+            title: "Cerimonia",
             time: "Ore 16:00",
             text: "LA CERIMONIA PRENDE LUOGO PRESSO LA CHIESA DI SANTA MARIA DEL CASALE DI BRINDISI. PER FAVORE ARRIVARE LEGGERMENTE PRIMA PER TROVARE PARCHEGGIO.",
             imageUrl: churchImage,
@@ -45,7 +47,7 @@ function TextImage({ location }: TextImageProps) {
         }
     } else {
         values = {
-            title: "Il Ricevimento",
+            title: "Ricevimento",
             text: "JOIN US IN THE ROSE GARDEN FOR COCKTAILS, DINNER, AND AN EVENING OF CELEBRATION UNDER THE TUSCAN SKY.",
             imageUrl: receptionImage,
             addresses: [
@@ -59,25 +61,23 @@ function TextImage({ location }: TextImageProps) {
     }
 
     return (
-    
-        <section className="text-image" id={location}>
-            <div className="text-image__text">
-                <h2>{values.title}</h2>
-                {isCeremony && <p>{values.time}</p>}
-                <p>{values.text}</p>
+
+        <section className={styles.textImage} id={location}>
+            <div className={styles.texts}>
+                <h2 className="h1-unicase">{values.title}</h2>
+                {isCeremony && <p className="body-light">{values.time}</p>}
+                <p className={`${styles.paragaph} body-xl`}>{values.text}</p>
                 {values.addresses && (
-                    <div className="text-image__addresses">
+                    <div className={styles.addresses}>
                         {values.addresses.map((address) => (
                             <Address key={address.url} address={address} />
                         ))}
                     </div>
                 )}
             </div>
-            <div className="text-image__image">
-                <img src={values.imageUrl} alt={values.title} />
-            </div>
-        </section>  
-    
+            <Picture src={values.imageUrl} className={styles.image} alt={values.title}></Picture>
+        </section>
+
     )
 }
 

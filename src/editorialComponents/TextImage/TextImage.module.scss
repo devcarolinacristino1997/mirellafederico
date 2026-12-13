@@ -1,0 +1,46 @@
+@use '../../styles/abstracts' as *;
+
+.textImage{
+    @include flex(column-reverse, center, center);
+    @include adaptive-height-desktop-only;
+
+
+    .texts{
+        padding: $x20 $x5 $x40;
+
+        @media (min-width: $desktop) {
+            padding: $x20 $x40;
+
+        }
+
+        .paragaph {
+            margin: $x8 0 $x20;
+        }
+    }
+    .addresses{
+        @include flex(column, start, start, $x6);
+    }
+
+    .image{
+        height: 100%;
+        aspect-ratio: 1;
+    }
+
+    &:global(#ceremony) {
+        background-color: $green;
+        color: $canvas;
+
+        @media (min-width: $desktop) {
+                @include flex(row-reverse, center, center);
+            }
+    }
+
+    &:global(#reception) {
+        background-color: $muted;
+        color: $canvas;
+
+        @media (min-width: $desktop) {
+            @include flex(row, center, center);
+        }
+    }
+} 

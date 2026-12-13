@@ -1,0 +1,22 @@
+@use '../../styles/abstracts' as *;
+
+.address{
+    .wrapper{
+        @include flex(row, flex-start, flex-start, $x2);
+        margin-bottom: $x2;
+        img{
+            margin-top: $x2;
+        }
+        p{
+            opacity: 0.7;
+        }
+    }
+    .link{
+        padding-left: $x8;
+        text-decoration: underline;
+        text-underline-offset: rem(2);
+    }
+    & > * {
+        color: $canvas;
+    }
+}

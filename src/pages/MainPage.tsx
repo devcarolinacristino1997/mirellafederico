@@ -1,7 +1,7 @@
 
 import CountDown from '../editorialComponents/Countdown/CountDown';
 import Hero from '../editorialComponents/Hero/Hero';
-import TextImage from '../editorialComponents/TextImage';
+import TextImage from '../editorialComponents/TextImage/TextImage';
 import WeddingList from '../editorialComponents/WeddingList';
 import Rspv from '../editorialComponents/Rspv';
 import Thanks from '../editorialComponents/Thanks';
@@ -12,7 +12,7 @@ function MainPage() {
   return (
     <>
       <Header />
-      <Hero/>
+      <Hero />
       <CountDown />
       <TextImage location="ceremony" />
       <TextImage location="reception" />

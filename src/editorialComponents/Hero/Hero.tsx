@@ -1,5 +1,6 @@
 import styles from './Hero.module.scss'
 import Button from '../../microComponents/Button/Button'
+import Picture from '../../microComponents/Picture/Picture'
 import heroImage from '../../assets/images/hero.jpg'
 import gsap from 'gsap'
 import { useLayoutEffect, useRef } from 'react'
@@ -39,9 +40,7 @@ function Hero() {
             <section ref={heroRef} className={`${styles.hero} tac`} id="hero">
                 <h2>Il piacere di ritrovarsi</h2>
                 <p className="body-xl">Siamo felici di condividere con voi questa occasione.</p>
-                <picture>
-                    <img src={heroImage} alt="Mirella e Federico" />
-                </picture>
+                <Picture src={heroImage} className={styles.image} alt="“Baia e Porto di Brindisi” 1789 – Jakob Philipp Hackert"></Picture>
                 <Button message='Scopri' customClass='discover' classIcon='arrow' onClick={(event) => scroll(event.currentTarget.parentElement)}></Button>
             </section>
         </>
