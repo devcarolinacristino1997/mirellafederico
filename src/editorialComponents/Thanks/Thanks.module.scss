@@ -1,0 +1,20 @@
+@use '../../styles/abstracts' as *;
+
+.thanks {
+    background: $accent-green;
+    padding: $x16 $x5;
+    @include flex(column, center, center);
+
+    @media (min-width: $desktop) {
+        padding: $x40 $x20;
+    }
+
+    h2 {
+        margin-bottom: $x3;
+    }
+
+    h2,
+    p {
+        color: $canvas;
+    }
+}

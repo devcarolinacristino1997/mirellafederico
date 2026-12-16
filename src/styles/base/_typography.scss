@@ -44,8 +44,8 @@ p,
     @include body-l;
 }
 
-.body-light {
-    @include body-light;
+.body {
+    @include body;
 }
 
 .body-l-light {
@@ -68,33 +68,38 @@ p,
     @include body-l-cormorant-unicase;
 }
 
-.body-xl{
+.body-xl {
     @include body-xl;
 }
 
 .tac {
-    
-    & > * {
+
+    &>* {
         text-align: center;
     }
 }
 
 
-.light{
+.light {
     font-weight: $weight-light;
 }
-.regular{
+
+.regular {
     font-weight: $weight-regular;
 }
-.medium{
+
+.medium {
     font-weight: $weight-medium;
 }
-.bold{
+
+.bold {
     font-weight: $weight-bold;
 }
-.uppercase{
+
+.uppercase {
     text-transform: uppercase;
 }
-.underline{
+
+.underline {
     text-decoration: underline;
 }

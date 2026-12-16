@@ -15,11 +15,11 @@ function Address({ address }: AddressProps) {
             <div className={styles.wrapper}>
                 <img src={icon} alt="positon icon" />
                 <div>
-                    <p className="body-light">{address.name}</p>
-                    <p className="body-light">{address.address}</p>
+                    <p className="body">{address.name}</p>
+                    <p className="body">{address.address}</p>
                 </div>
             </div>
-                <a className={`${styles.link} body-light`} href={address.url} target="_blank" rel="noopener noreferrer">Visualizza sulle mappe</a>
+                <a className={`${styles.link} body`} href={address.url} target="_blank" rel="noopener noreferrer">Visualizza sulle mappe</a>
         </div>
     )
 }

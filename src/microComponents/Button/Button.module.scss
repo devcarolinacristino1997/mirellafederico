@@ -1,4 +1,3 @@
-
 @use '../../styles/abstracts' as *;
 
 button.button {
@@ -8,8 +7,8 @@ button.button {
         color: $canvas;
     }
 
-    &.discover{
-        @include body-light;
+    &.discover {
+        @include body;
         color: $light;
         padding: 0 $x6;
         @include flex(column, center, center, $x2);

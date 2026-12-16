@@ -65,7 +65,7 @@ function TextImage({ location }: TextImageProps) {
         <section className={styles.textImage} id={location}>
             <div className={styles.texts}>
                 <h2 className="h1-unicase">{values.title}</h2>
-                {isCeremony && <p className="body-light">{values.time}</p>}
+                {isCeremony && <p className="body">{values.time}</p>}
                 <p className={`${styles.paragaph} body-xl`}>{values.text}</p>
                 {values.addresses && (
                     <div className={styles.addresses}>

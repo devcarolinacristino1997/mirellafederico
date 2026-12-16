@@ -2,17 +2,18 @@
 @use './variables' as *;
 
 @mixin flex($dir: row, $justify: center, $align: center, $gap: 0, $wrap: nowrap) {
-  display: flex;
-  flex-direction: $dir;
-  justify-content: $justify;
-  align-items: $align;
-  gap: $gap;
-  flex-wrap: $wrap;
+    display: flex;
+    flex-direction: $dir;
+    justify-content: $justify;
+    align-items: $align;
+    gap: $gap;
+    flex-wrap: $wrap;
 }
 
 @mixin adaptive-height {
     /* dvh Altezza dinamica si adatta da sola alle barre di navigazione */
     height: calc(100dvh - $header-height-mobile);
+
     @media (min-width: $desktop) {
         height: calc(100dvh - $header-height);
     }
@@ -24,8 +25,9 @@
     }
 }
 
-@mixin min-height-adaptive{
+@mixin min-height-adaptive {
     min-height: calc(100dvh - $header-height-mobile);
+
     @media (min-width: $desktop) {
         min-height: calc(100dvh - $header-height);
     }
@@ -91,11 +93,6 @@
     @include body;
     font-size: $body-l;
     line-height: rem(28);
-}
-
-@mixin body-light {
-    @include body;
-    letter-spacing: 0.96px;
 }
 
 @mixin body-l-light {

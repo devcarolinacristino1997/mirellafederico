@@ -14,7 +14,7 @@ interface FormGroupProps {
 function FormGroup({ type, labelContent, name, className, required, placeholder }: FormGroupProps) {
     return (
         <div className={[styles.formgroup, className && styles[className]].filter(Boolean).join(' ')}>
-            <label className="body-light" htmlFor={name}>{labelContent}:</label>
+            <label className="body" htmlFor={name}>{labelContent}:</label>
             {type === 'textarea' ? (
                 <textarea id={name} name={name} required={required} placeholder={placeholder} />
             ) : (

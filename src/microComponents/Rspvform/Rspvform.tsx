@@ -5,7 +5,7 @@ import Button from '../Button/Button';
 function Rspvform() {
     return (
         <div className={styles.form}>
-            <p className='body-light'>La conferma è gradita entro il 30 Febbraio.</p>
+            <p className='body'>La conferma è gradita entro il 30 Febbraio.</p>
             <form>
                 <FormGroup type="text" labelContent="Nome" name="name" required={true} placeholder="Inserisci il tuo nome" />
 

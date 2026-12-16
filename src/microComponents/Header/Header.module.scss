@@ -33,7 +33,7 @@ header.header {
             display 0.5s allow-discrete,
             overlay 0.5s allow-discrete;
 
-        nav{
+        nav {
             width: 100%;
             opacity: 0;
             transition: opacity 0.2s ease-in-out;
@@ -41,14 +41,16 @@ header.header {
             ul {
                 width: 100%;
                 @include flex(column, center, flex-start, $x8);
-    
+
                 li a {
                     text-transform: lowercase;
                     @include h2-unicase;
                     color: $muted;
                     transition: all 0.2s ease-in-out;
-                    
-                    &:hover, &:focus, &:active {
+
+                    &:hover,
+                    &:focus,
+                    &:active {
                         transition: all 0.2s ease-in-out;
                         @include h1-unicase;
                         color: $muted;
@@ -106,6 +108,7 @@ header.header {
         }
 
         @media (prefers-reduced-motion: reduce) {
+
             &,
             nav,
             &::backdrop {
@@ -123,21 +126,25 @@ header.header {
             display: none;
         }
     }
+
     .nav {
         display: none;
 
         @media (min-width: $desktop) {
             display: block;
             width: 100%;
+
             ul {
                 @include flex(row, center, center, $x8);
+
                 li a {
-                    @include body-light;
+                    @include body;
+
                     &:hover {
                         font-weight: $weight-regular;
                     }
                 }
-            }    
+            }
         }
     }
 }
