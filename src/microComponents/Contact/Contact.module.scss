@@ -1,24 +1,10 @@
 @use '../../styles/abstracts' as *;
 
 .contact {
-    @include flex(row, center, center, $x3, wrap);
+    @include flex(row, center, center, $x4, wrap);
     width: 100%;
 
     @media (min-width: $desktop) {
-     width: auto;
-    }
-    .phone {
-        @include flex(row, center, center, $x3);
-
-        @media (min-width: $desktop) {
-
-            &::after {
-                content: '';
-                height: rem(20);
-                width: rem(1);
-                display: block;
-                background: $muted;
-            }
-        }
+        width: auto;
     }
 }

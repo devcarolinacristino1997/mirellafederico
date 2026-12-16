@@ -2,7 +2,7 @@
 
 .contacts {
     padding: $x16 $x5;
-    @include flex(column, center, center, $x6, wrap);
+    @include flex(column, center, center, $x4, wrap);
 
     @media (min-width: $desktop) {
         padding: $x20;
@@ -16,6 +16,18 @@
             flex-wrap: nowrap;
             flex-direction: row;
             gap: $x5;
+        }
+
+        > :first-child {
+            @media (min-width: $desktop) {
+                &::after {
+                    content: '';
+                    height: rem(20);
+                    width: rem(1);
+                    display: block;
+                    background: $muted;
+                }
+            }
         }
     }
 }

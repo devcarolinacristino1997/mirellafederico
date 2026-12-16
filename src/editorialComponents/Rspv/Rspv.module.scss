@@ -8,8 +8,9 @@
         padding: $x20;
         @include flex(row, space-between, flex-start);
     }
-
+    
     .wrapper {
+        @include flex(column, center, flex-start, $x8);
         @media (min-width: $desktop) {
             flex-basis: 30%;
         }

@@ -30,25 +30,20 @@ function TextImage({ location }: TextImageProps) {
         values = {
             title: "Cerimonia",
             time: "Ore 16:00",
-            text: "LA CERIMONIA PRENDE LUOGO PRESSO LA CHIESA DI SANTA MARIA DEL CASALE DI BRINDISI. PER FAVORE ARRIVARE LEGGERMENTE PRIMA PER TROVARE PARCHEGGIO.",
+            text: "La cerimonia si svolgerà nella Chiesa di Santa Maria del Casale, a Brindisi, una delle testimonianze più affascinanti dell'architettura medievale pugliese.",
             imageUrl: churchImage,
             addresses: [
                 {
-                    name: "Chiesa di Santa Maria del Casale",
+                    name: "CHIESA DI SANTA MARIA DEL CASALE (parcheggio in loco)",
                     address: "Contrada Baroncino, 3, 72100 Brindisi BR",
                     url: "https://maps.app.goo.gl/fepdsVDd5HKJjds79",
-                },
-                {
-                    name: "PARCHEGGIO DI BRINDISI ",
-                    address: "Via Spalato, 47, 72100 Brindisi BR",
-                    url: "https://share.google/7XIxM50035FXaJV8M",
                 }
             ]
         }
     } else {
         values = {
             title: "Ricevimento",
-            text: "JOIN US IN THE ROSE GARDEN FOR COCKTAILS, DINNER, AND AN EVENING OF CELEBRATION UNDER THE TUSCAN SKY.",
+            text: "Dopo la cerimonia, i festeggiamenti continueranno presso la Masseria Le Torri, tra brindisi, sorrisi e momenti da ricordare.",
             imageUrl: receptionImage,
             addresses: [
                 {

@@ -5,15 +5,15 @@ import Button from '../Button/Button';
 function Rspvform() {
     return (
         <div className={styles.form}>
-            <p className='body'>La conferma è gradita entro il 30 Febbraio.</p>
+            <p className='body'>Vi chiediamo gentilmente di confermare la vostra presenza entro il 25 aprile.</p>
             <form>
                 <FormGroup type="text" labelContent="Nome" name="name" required={true} placeholder="Inserisci il tuo nome" />
 
                 <FormGroup type="text" labelContent="Cognome" name="surname" required={true} placeholder="Inserisci il tuo cognome" />
 
-                <FormGroup type="tel" labelContent="Telefono" name="phone" required={true} placeholder="Inserisci il tuo numero di telefono es. 333 123 4567" />
+                <FormGroup type="tel" labelContent="Telefono" name="phone" required={true} placeholder="es. +39 333 123 4567" />
 
-                <FormGroup type="email" labelContent="Email" name="email" required={true} placeholder="Inserisci la tua email es. nome.cognome@email.com" />
+                <FormGroup type="email" labelContent="Email" name="email" required={true} placeholder="es. nome.cognome@email.com" />
 
                 <FormGroup type="number" labelContent="Adulti" name="guests" required={true} placeholder="Numero di adulti es. 2" className="small" />
 

@@ -7,6 +7,7 @@
 
     .texts{
         padding: $x20 $x5 $x40;
+        flex-basis: 50%;
 
         @media (min-width: $desktop) {
             padding: $x20 $x40;
@@ -22,7 +23,7 @@
 
     .image{
         height: 100%;
-        aspect-ratio: 1;
+        flex-basis: 50%;
     }
 
     &:global(#ceremony) {

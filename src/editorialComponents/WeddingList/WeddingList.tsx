@@ -20,11 +20,12 @@ function WeddingList() {
         <section className={styles.weddinglist} id="weddinglist">
             <div className={styles.wrapper}>
                 <h2 className="h1-unicase">Lista nozze</h2>
-                <p className="body-xl">Il regalo più grande è festeggiare insieme a tutti voi. <br/> La vostra presenza è per noi il dono più prezioso. L'unica lista che abbiamo fatto è quella dei posti che vogliamo vedere insieme. Se vi va di regalarci un tramonto in più, siete i benvenuti.</p>
+                <p className="body-xl">Il regalo più bello sarà avervi accanto in questo giorno così importante per noi. <br/>
+                    Se desiderate farci un pensiero, saremo felici di portare un po' di voi nei luoghi che sogniamo di scoprire insieme.</p>
                 <button type="button" className={styles.info} onClick={copyClipBoard} aria-label="Clicca per copiare l'iban">
                     <p className="regular uppercase">Iban</p>
-                    <p className="body">Mirella e Federico</p>
-                    <p className="body" data-iban>IT91 C036 6901 6004 7029 3631 627</p>
+                    <p className="body">Gargano Federico Antonio</p>
+                    <p className="body"> <span data-iban>IT28W0200815906000420108351</span> | Unicredit Bank</p>
                     <p className={`${styles.copy} regular underline`}>
                         <img src={icon} alt="icona copua"/>
                         <span>Clicca per copiare l'iban</span>

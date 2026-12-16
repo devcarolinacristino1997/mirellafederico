@@ -38,7 +38,7 @@ function Header() {
                         <li><a href="#ceremony" onClick={closeMenu}>Cerimonia</a></li>
                         <li><a href="#reception" onClick={closeMenu}>Ricevimento</a></li>
                         <li><a href="#weddinglist" onClick={closeMenu}>Lista nozze</a></li>
-                        <li><a href="#rspv" onClick={closeMenu}>Rspv</a></li>
+                        <li><a href="#rspv" onClick={closeMenu}>Conferma presenza</a></li>
                         <li><a href="#contacts" onClick={closeMenu}>Contatti</a></li>
                     </ul>
                 </nav>
@@ -48,7 +48,7 @@ function Header() {
                     <li><a href="#ceremony" >Cerimonia</a></li>
                     <li><a href="#reception">Ricevimento</a></li>
                     <li><a href="#weddinglist">Lista nozze</a></li>
-                    <li><a href="#rspv">Rspv</a></li>
+                    <li><a href="#rspv">Conferma presenza</a></li>
                     <li><a href="#contacts">Contatti</a></li>
                 </ul>
             </nav>

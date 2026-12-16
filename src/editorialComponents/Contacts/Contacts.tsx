@@ -6,8 +6,8 @@ function Contacts() {
         <section className={styles.contacts} id="contacts">
             <h3 className='body-xl'>Contatti</h3>
             <div className={styles.wrapper}>
-                <Contact name="Mirella" email="mirella.cirio@example.com" phone="344556632" />
-                <Contact name="Federico" email="federico.gargano@example.com" phone="344556632" />
+                <Contact name="Mirella" phone="3280698411"/>
+                <Contact name="Federico" phone="3936277619" />
             </div>
         </section>
     )
