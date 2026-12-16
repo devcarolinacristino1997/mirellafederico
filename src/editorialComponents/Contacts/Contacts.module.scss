@@ -1,0 +1,21 @@
+@use '../../styles/abstracts' as *;
+
+.contacts {
+    padding: $x16 $x5;
+    @include flex(column, center, center, $x6, wrap);
+
+    @media (min-width: $desktop) {
+        padding: $x20;
+    }
+
+    .wrapper {
+        @include flex(column, center, center, $x3, wrap);
+        width: 100%;
+
+        @media (min-width: $desktop) {
+            flex-wrap: nowrap;
+            flex-direction: row;
+            gap: $x5;
+        }
+    }
+}

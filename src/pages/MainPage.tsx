@@ -6,7 +6,7 @@ import WeddingList from '../editorialComponents/WeddingList/WeddingList';
 import Rspv from '../editorialComponents/Rspv/Rspv';
 import Thanks from '../editorialComponents/Thanks/Thanks';
 import Header from '../microComponents/Header/Header';
-import Contacts from '../editorialComponents/Contacts';
+import Contacts from '../editorialComponents/Contacts/Contacts';
 
 function MainPage() {
   return (
