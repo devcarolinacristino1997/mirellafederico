@@ -19,7 +19,7 @@ function CountDown() {
 
 export default CountDown
 
-function CountdownItems() { 
+/* function CountdownItems() { 
     const date = [
         { label: "Days", value: 0 },
         { label: "Hours", value: 0 },
@@ -34,4 +34,4 @@ function CountdownItems() {
             </div>
         </>
     )
-}
+} */
