@@ -33,10 +33,14 @@
     }
 
     &:has([type="checkbox"]) {
-        @include flex(row-reverse, center, center, $x3);
+        @include flex(row-reverse, start, center, $x3);
 
         @media (min-width: $desktop) {
             gap: $x8;
+        }
+
+        label{
+            padding-left: $x5;
         }
 
         input {

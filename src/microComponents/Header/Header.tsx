@@ -2,10 +2,10 @@ import styles from './Header.module.scss'
 import { useRef } from 'react'
 import closeIcon from '../../assets/icons/close.svg'
 
+
 function Header() {
     const menuRef = useRef<HTMLDialogElement>(null)
     const closeMenu = () => { menuRef.current?.close() }
-    
 
     return (
         <header className={styles.header}>

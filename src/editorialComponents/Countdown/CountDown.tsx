@@ -10,7 +10,6 @@ function CountDown() {
                 </div>
                 <div className="wrapper">
                     <div className="countdown-item">
-                        <CountdownItems />
                     </div>
                 </div>
             </section>

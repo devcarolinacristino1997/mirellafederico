@@ -25,7 +25,7 @@ function WeddingList() {
                 <button type="button" className={styles.info} onClick={copyClipBoard} aria-label="Clicca per copiare l'iban">
                     <p className="regular uppercase">Iban</p>
                     <p className="body">Gargano Federico Antonio</p>
-                    <p className="body"> <span data-iban>IT28W0200815906000420108351</span> | Unicredit Bank</p>
+                    <p className="body"> <span data-iban>IT28W0200815906000420108351</span> | Unicredit</p>
                     <p className={`${styles.copy} regular underline`}>
                         <img src={icon} alt="icona copua"/>
                         <span>Clicca per copiare l'iban</span>
