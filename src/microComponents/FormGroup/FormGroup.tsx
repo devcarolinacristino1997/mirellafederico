@@ -17,7 +17,7 @@ function FormGroup({ type, labelContent, name, className, required, placeholder,
     return (
         
         <div className={[styles.formgroup, className && styles[className]].filter(Boolean).join(' ')}>
-            <label className="body" htmlFor={name}>{labelContent}:</label>
+            <label className="body" htmlFor={name}>{labelContent}</label>
             {type === 'textarea' ? (
                 <textarea id={id || name} name={name} required={required} placeholder={placeholder} />
             ) : (

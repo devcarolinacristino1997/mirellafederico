@@ -5,12 +5,6 @@
     width: 100%;
     flex-basis: 100%;
     grid-column: 1 / -1;
-    
-    @media (min-width: $desktop) {
-        &:not(:has(textarea, input[type="checkbox"])) {
-            grid-column: auto;
-        }
-    }
 
     input,
     textarea {
@@ -22,7 +16,8 @@
         width: 100%;
         @include body;
         color: $dark;
-        &::placeholder{
+
+        &::placeholder {
             color: $disabled-text;
         }
     }
@@ -39,8 +34,12 @@
             gap: $x8;
         }
 
-        label{
+        label {
             padding-left: $x5;
+
+            @media (min-width: $desktop) {
+                padding-left: 0;
+            }
         }
 
         input {
@@ -76,8 +75,4 @@
             }
         }
     }
-}
-
-.formgroup.small {
-    grid-column: auto;
 }
