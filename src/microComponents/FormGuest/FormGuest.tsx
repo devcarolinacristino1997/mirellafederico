@@ -38,7 +38,7 @@ function FormGuest({ plusPerson, index }: FormGuestProps) {
                 }
                 name={plusPerson ? `notes-${index}` : 'notes'}
                 required={false}
-                placeholder="Inserisci eventuali allergie o intolleranze, es. crostacei o proteine del latte"
+                placeholder="Inserisci eventuali allergie o intolleranze, es. crostacei, proteine del latte, arachidi e frutta secca"
             />
         </>
     )
