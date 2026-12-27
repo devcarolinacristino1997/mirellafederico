@@ -36,7 +36,7 @@ function Rspvform() {
             setStatus('Invio non riuscito, riprova.');
         } finally {
             setSending(false);
-        }
+        } 
     }
 
     return (
