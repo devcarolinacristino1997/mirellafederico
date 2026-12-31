@@ -24,8 +24,13 @@
         letter-spacing: rem(1);
     }
     .logo{
+        display: block;
         height: rem(150);
-        width: auto;
+        width: rem(101.6);
+
+        img {
+            object-fit: contain;
+        }
     }
     .image{
         position:absolute;
