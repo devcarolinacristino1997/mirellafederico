@@ -1,7 +1,7 @@
 @use '../../styles/abstracts' as *;
 
 .hero {
-    @include adaptive-height;
+    height: 100dvh;
     width: 100vw;
     @include flex(column, center, center, $x6);
     position: relative;

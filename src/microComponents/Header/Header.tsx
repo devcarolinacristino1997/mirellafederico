@@ -1,14 +1,80 @@
 import styles from './Header.module.scss'
-import { useRef } from 'react'
+import { useEffect, useRef, useState, type MouseEvent } from 'react'
 import closeIcon from '../../assets/icons/close.svg'
 
 
 function Header() {
     const menuRef = useRef<HTMLDialogElement>(null)
+    const headerRef = useRef<HTMLElement>(null)
+    const [isScrolled, setIsScrolled] = useState(() => window.scrollY > 20)
+    const [sectionBackgroundColor, setSectionBackgroundColor] = useState<string | null>(null)
+    const [hasCustomSectionBackground, setHasCustomSectionBackground] = useState(false)
     const closeMenu = () => { menuRef.current?.close() }
+    const handleNavigationClick = (event: MouseEvent<HTMLAnchorElement>) => {
+        const isModifiedClick = event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey
+        const isMobileNavigation = event.currentTarget.closest('dialog') !== null
+
+        if (!isModifiedClick && event.currentTarget.hash !== '#contacts') {
+            const target = document.getElementById(event.currentTarget.hash.slice(1))
+
+            if (target) {
+                event.preventDefault()
+                window.history.pushState(null, '', event.currentTarget.href)
+
+                const scrollTarget = isMobileNavigation && (target.id === 'ceremony' || target.id === 'reception')
+                    ? target.querySelector<HTMLElement>(':scope > div') ?? target
+                    : target
+                const targetScroll = isMobileNavigation
+                    ? window.scrollY + scrollTarget.getBoundingClientRect().top - (headerRef.current?.getBoundingClientRect().bottom ?? 0) + 1
+                    : window.scrollY + target.getBoundingClientRect().bottom - window.innerHeight
+
+                window.scrollTo({ top: Math.max(0, targetScroll), behavior: 'smooth' })
+            }
+        }
+    }
+    const handleMobileNavigationClick = (event: MouseEvent<HTMLAnchorElement>) => {
+        closeMenu()
+        handleNavigationClick(event)
+    }
+
+    useEffect(() => {
+        const sections = Array.from(document.querySelectorAll<HTMLElement>('section'))
+        const updateHeaderBackground = () => {
+            setIsScrolled(window.scrollY > 20)
+
+            const headerBottom = headerRef.current?.getBoundingClientRect().bottom ?? 0
+            const lastHeaderPixelCenter = headerBottom - 0.5
+            const section = sections.find((candidate) => {
+                const { top, bottom } = candidate.getBoundingClientRect()
+                return top <= lastHeaderPixelCenter && bottom > lastHeaderPixelCenter
+            })
+
+            const sectionColor = section
+                ? getComputedStyle(section).backgroundColor
+                : 'rgba(0, 0, 0, 0)'
+            const canvasColor = getComputedStyle(document.documentElement).backgroundColor
+            const hasCustomBackground = sectionColor !== 'rgba(0, 0, 0, 0)' && sectionColor !== canvasColor
+
+            setHasCustomSectionBackground(hasCustomBackground)
+            setSectionBackgroundColor(hasCustomBackground ? sectionColor : null)
+        }
+
+        updateHeaderBackground()
+        window.addEventListener('scroll', updateHeaderBackground, { passive: true })
+        window.addEventListener('resize', updateHeaderBackground)
+
+        return () => {
+            window.removeEventListener('scroll', updateHeaderBackground)
+            window.removeEventListener('resize', updateHeaderBackground)
+        }
+    }, [])
 
     return (
-        <header className={styles.header}>
+        <header
+            ref={headerRef}
+            className={`${styles.header} ${isScrolled ? styles.scrolled : ''} ${hasCustomSectionBackground ? styles.lightText : ''}`}
+            style={isScrolled && sectionBackgroundColor ? { backgroundColor: sectionBackgroundColor } : undefined}
+        >
             <h1 className="h1-billa-mount">Mirella e Federico</h1>
             <button
                 type="button"
@@ -35,21 +101,21 @@ function Header() {
                 </button>
                 <nav aria-label="Navigazione mobile">
                     <ul>
-                        <li><a href="#ceremony" onClick={closeMenu}>Cerimonia</a></li>
-                        <li><a href="#reception" onClick={closeMenu}>Ricevimento</a></li>
-                        <li><a href="#weddinglist" onClick={closeMenu}>Lista nozze</a></li>
-                        <li><a href="#rspv" onClick={closeMenu}>Conferma presenza</a></li>
-                        <li><a href="#contacts" onClick={closeMenu}>Contatti</a></li>
+                        <li><a href="#ceremony" onClick={handleMobileNavigationClick}>Cerimonia</a></li>
+                        <li><a href="#reception" onClick={handleMobileNavigationClick}>Ricevimento</a></li>
+                        <li><a href="#weddinglist" onClick={handleMobileNavigationClick}>Lista nozze</a></li>
+                        <li><a href="#rspv" onClick={handleMobileNavigationClick}>Conferma presenza</a></li>
+                        <li><a href="#contacts" onClick={handleMobileNavigationClick}>Contatti</a></li>
                     </ul>
                 </nav>
             </dialog>
             <nav  aria-label="Navigazione desktop" className={styles.nav}>
                 <ul>
-                    <li><a href="#ceremony" >Cerimonia</a></li>
-                    <li><a href="#reception">Ricevimento</a></li>
-                    <li><a href="#weddinglist">Lista nozze</a></li>
-                    <li><a href="#rspv">Conferma presenza</a></li>
-                    <li><a href="#contacts">Contatti</a></li>
+                    <li><a href="#ceremony" onClick={handleNavigationClick}>Cerimonia</a></li>
+                    <li><a href="#reception" onClick={handleNavigationClick}>Ricevimento</a></li>
+                    <li><a href="#weddinglist" onClick={handleNavigationClick}>Lista nozze</a></li>
+                    <li><a href="#rspv" onClick={handleNavigationClick}>Conferma presenza</a></li>
+                    <li><a href="#contacts" onClick={handleNavigationClick}>Contatti</a></li>
                 </ul>
             </nav>
         </header>

@@ -3,15 +3,55 @@
 
 header.header {
     padding: $x6;
+    height: $header-height-mobile;
     @include flex(row, space-between, center);
-    position: sticky;
+    position: fixed;
     top: 0;
+    right: 0;
+    left: 0;
     z-index: 100;
-    background-color: $canvas;
+    background-color: transparent;
+    transition:
+        background-color 0.2s ease-in-out,
+        gap 0.2s ease-in-out, 
+        padding 0.2s ease-in-out,
+        color 0.2s ease-in-out;
+
+    h1,
+    .menu,
+    .nav a {
+        transition: color 0.2s ease-in-out;
+    }
 
     @media (min-width: $desktop) {
         @include flex(column, center, center, $x5);
+        height: calc($header-height + 1px);
         padding: $x5 $x8;
+    }
+
+    &.scrolled {
+        background-color: $canvas;
+        padding: $x4 $x6;
+        @media (min-width: $desktop) {
+            gap: $x1;
+        }
+    }
+
+    &.lightText {
+        color: $canvas;
+
+        .nav a {
+            color: $canvas;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        &,
+        h1,
+        .menu,
+        .nav a {
+            transition-duration: 0.01ms;
+        }
     }
 
     .container {
