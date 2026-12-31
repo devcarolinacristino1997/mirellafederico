@@ -1,14 +1,13 @@
 import styles from './Hero.module.scss'
 import Button from '../../microComponents/Button/Button'
 import Picture from '../../microComponents/Picture/Picture'
-import heroImage from '../../assets/images/hero.jpg'
+import heroImage from '../../assets/images/baia-grande.jpeg'
 import gsap from 'gsap'
 import { useLayoutEffect, useRef } from 'react'
 
 
 function scroll(heroHtml: HTMLElement | null) {
     const myTop = heroHtml?.scrollHeight
-    console.log(heroHtml)
     window.scrollTo({
         top: myTop,
         behavior: "smooth",
@@ -41,8 +40,10 @@ function Hero() {
                 <h2>Il piacere di ritrovarsi</h2>
                 <p className="body-xl">Siamo felici di condividere con voi questa occasione.</p>
                 <Picture src={heroImage} className={styles.image} alt="“Baia e Porto di Brindisi” 1789 – Jakob Philipp Hackert"></Picture>
-                <Button message='Scopri' customClass='discover' classIcon='arrow' onClick={(event) => scroll(event.currentTarget.parentElement)}></Button>
-                <p className={styles.ai}>"Baia e Porto di Brindisi" (1789) Jakob Philipp Hackert.</p>
+                <div className={styles.actions}>
+                    <Button message='Scopri' customClass='discover' classIcon='arrow' onClick={() => scroll(heroRef.current)}></Button>
+                    <p className={styles.ai}>Dettaglio "Baia e Porto di Brindisi" (1789) Jakob Philipp Hackert.</p>
+                </div>
             </section>
         </>
     )

@@ -6,6 +6,15 @@
     @include flex(column, center, center, $x6);
     position: relative;
     padding: 0 $x8 $x45 $x8;
+    
+    .actions{
+        @include flex(column, center, center, $x2);
+        position: absolute;
+        bottom: 0;
+        @media (min-width: $desktop) {
+           width: 100%;
+        }
+    }
 
     h2{
         font-family: $billa-mount;
@@ -24,14 +33,16 @@
         z-index: -1;
     }
 
-    .ai{
+    .ai {
         @include body-s;
         color: $light;
-        position: absolute;
         width: 100%;
-        bottom: 0;
         padding: $x1;
         opacity: 0.8;
+        @media (min-width: $desktop) {
+            text-align: right;
+            padding: $x2 $x8;
+        }
     }
 
 }
