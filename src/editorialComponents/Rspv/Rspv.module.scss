@@ -5,6 +5,7 @@
     @include flex(column, center, center, $x10);
 
     @media (min-width: $desktop) {
+        min-height: calc(100dvh - $header-height);
         padding: $x20;
         @include flex(row, space-between, flex-start);
     }

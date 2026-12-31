@@ -48,15 +48,21 @@ function Header() {
 
     useEffect(() => {
         const sections = Array.from(document.querySelectorAll<HTMLElement>('section'))
+        const contactsSection = sections.find((candidate) => candidate.id === 'contacts')
         const updateHeaderBackground = () => {
             setIsScrolled(window.scrollY > 20)
 
             const headerBottom = headerRef.current?.getBoundingClientRect().bottom ?? 0
             const lastHeaderPixelCenter = headerBottom - 0.5
-            const section = sections.find((candidate) => {
-                const { top, bottom } = candidate.getBoundingClientRect()
-                return top <= lastHeaderPixelCenter && bottom > lastHeaderPixelCenter
-            })
+            const contactsRect = contactsSection?.getBoundingClientRect()
+            const section = contactsSection && contactsRect
+                && contactsRect.top >= -1
+                && contactsRect.bottom <= window.innerHeight + 1
+                ? contactsSection
+                : sections.find((candidate) => {
+                    const { top, bottom } = candidate.getBoundingClientRect()
+                    return top <= lastHeaderPixelCenter && bottom > lastHeaderPixelCenter
+                })
             setActiveSectionId(section?.id ?? '')
 
             const sectionColor = section
