@@ -1,7 +1,8 @@
 import styles from './Header.module.scss'
-import { useEffect, useRef, useState, type MouseEvent } from 'react'
+import { useEffect, useRef, useState, type CSSProperties, type MouseEvent } from 'react'
 import closeIcon from '../../assets/icons/close.svg'
 
+type MenuStyle = CSSProperties & { '--menu-background'?: string }
 
 function Header() {
     const menuRef = useRef<HTMLDialogElement>(null)
@@ -9,6 +10,10 @@ function Header() {
     const [isScrolled, setIsScrolled] = useState(() => window.scrollY > 20)
     const [sectionBackgroundColor, setSectionBackgroundColor] = useState<string | null>(null)
     const [hasCustomSectionBackground, setHasCustomSectionBackground] = useState(false)
+    const menuUsesSectionColor = isScrolled && hasCustomSectionBackground && sectionBackgroundColor !== null
+    const menuStyle: MenuStyle | undefined = menuUsesSectionColor
+        ? { '--menu-background': sectionBackgroundColor }
+        : undefined
     const closeMenu = () => { menuRef.current?.close() }
     const handleNavigationClick = (event: MouseEvent<HTMLAnchorElement>) => {
         const isModifiedClick = event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey
@@ -88,8 +93,9 @@ function Header() {
             <dialog
                 ref={menuRef}
                 id="menu-mobile"
-                className={styles.container}
+                className={`${styles.container} ${menuUsesSectionColor ? styles.lightText : ''}`}
                 aria-label="Menu di navigazione"
+                style={menuStyle}
             >
                 <button
                     type="button"

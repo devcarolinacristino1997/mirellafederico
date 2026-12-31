@@ -65,6 +65,7 @@ header.header {
         padding: $x8;
         border: none;
         opacity: 0;
+        color: $muted;
         background-color: transparent;
         transform: translateY($x2);
         transition:
@@ -85,7 +86,7 @@ header.header {
                 li a {
                     text-transform: lowercase;
                     @include h2-unicase;
-                    color: $muted;
+                    color: inherit;
                     transition: all 0.2s ease-in-out;
 
                     &:hover,
@@ -93,12 +94,19 @@ header.header {
                     &:active {
                         transition: all 0.2s ease-in-out;
                         @include h1-unicase;
-                        color: $muted;
+                        color: inherit;
                     }
                 }
             }
         }
 
+        &.lightText {
+            color: $canvas;
+
+            .close img {
+                filter: brightness(0) invert(1);
+            }
+        }
 
         .close {
             position: absolute;
@@ -109,7 +117,7 @@ header.header {
         }
 
         &::backdrop {
-            background-color: $light;
+            background-color: var(--menu-background, $canvas);
             clip-path: circle(0 at calc(100% - $x6) $x16);
             transition:
                 clip-path 0.5s ease-in-out,
