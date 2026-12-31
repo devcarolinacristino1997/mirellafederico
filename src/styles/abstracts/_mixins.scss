@@ -89,6 +89,12 @@
     line-height: rem(26);
 }
 
+@mixin body-s {
+    @include body;
+    font-size: $body-s;
+    line-height: rem(24);
+}
+
 @mixin body-l {
     @include body;
     font-size: $body-l;

@@ -13,6 +13,6 @@ button.button {
         padding: 0 $x6;
         @include flex(column, center, center, $x2);
         position: absolute;
-        bottom: 24px;
+        bottom: $x10;
     }
 }

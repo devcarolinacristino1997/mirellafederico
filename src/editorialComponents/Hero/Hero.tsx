@@ -23,7 +23,7 @@ function Hero() {
         if (!button) return
 
         const animation = gsap.to(button, {
-            y: -8,
+            y: -5,
             duration: 1,
             repeat: -1,
             yoyo: true,
@@ -42,6 +42,7 @@ function Hero() {
                 <p className="body-xl">Siamo felici di condividere con voi questa occasione.</p>
                 <Picture src={heroImage} className={styles.image} alt="“Baia e Porto di Brindisi” 1789 – Jakob Philipp Hackert"></Picture>
                 <Button message='Scopri' customClass='discover' classIcon='arrow' onClick={(event) => scroll(event.currentTarget.parentElement)}></Button>
+                <p className={styles.ai}>"Baia e Porto di Brindisi" (1789) Jakob Philipp Hackert.</p>
             </section>
         </>
     )

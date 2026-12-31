@@ -24,4 +24,14 @@
         z-index: -1;
     }
 
+    .ai{
+        @include body-s;
+        color: $light;
+        position: absolute;
+        width: 100%;
+        bottom: 0;
+        padding: $x1;
+        opacity: 0.8;
+    }
+
 }
