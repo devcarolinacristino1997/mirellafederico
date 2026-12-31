@@ -35,7 +35,9 @@
         height: 100%;
         z-index: -1;
         img{
+            @media (min-width: $desktop) {
             transform: scale(1.2);
+            }
         }
     }
 
