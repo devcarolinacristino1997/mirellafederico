@@ -2,6 +2,8 @@ import styles from './Hero.module.scss'
 import Button from '../../microComponents/Button/Button'
 import Picture from '../../microComponents/Picture/Picture'
 import heroImage from '../../assets/images/baia-grande.jpeg'
+import heroMobileImage from '../../assets/images/baia-piccola.jpeg'
+import logoImage from '../../../public/favicon.svg'
 import gsap from 'gsap'
 import { useLayoutEffect, useRef } from 'react'
 
@@ -37,9 +39,9 @@ function Hero() {
     return (
         <>
             <section ref={heroRef} className={`${styles.hero} tac`} id="hero">
-                <h2>Il piacere di ritrovarsi</h2>
-                <p className="body-xl">Siamo felici di condividere con voi questa occasione.</p>
-                <Picture src={heroImage} className={styles.image} alt="“Baia e Porto di Brindisi” 1789 – Jakob Philipp Hackert"></Picture>
+                <Picture src={logoImage} className={styles.logo} alt="Logo federico e mirella"></Picture>
+                <p className="body-xl">Un giorno speciale <br></br> insieme.</p>
+                <Picture src={heroImage} mobileSrc={heroMobileImage} className={styles.image} alt="“Baia e Porto di Brindisi” 1789 – Jakob Philipp Hackert"></Picture>
                 <div className={styles.actions}>
                     <Button message='Scopri' customClass='discover' classIcon='arrow' onClick={() => scroll(heroRef.current)}></Button>
                     <p className={styles.ai}>Dettaglio "Baia e Porto di Brindisi" (1789) Jakob Philipp Hackert.</p>

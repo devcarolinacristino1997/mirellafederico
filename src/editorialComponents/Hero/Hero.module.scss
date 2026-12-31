@@ -23,8 +23,11 @@
         line-height: 150%;
         letter-spacing: rem(1);
     }
-
-    picture{
+    .logo{
+        height: rem(150);
+        width: auto;
+    }
+    .image{
         position:absolute;
         top: 0;
         left: 0;

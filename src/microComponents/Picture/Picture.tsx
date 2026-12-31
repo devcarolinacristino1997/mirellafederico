@@ -1,17 +1,20 @@
 import styles from './Picture.module.scss'
 
-interface PictureProps {
-    src?: string;
+type PictureProps = {
     className?: string;
     alt: string;
-}
+} & (
+    | { src: string; mobileSrc?: string }
+    | { src?: undefined; mobileSrc: string }
+)
 
-function Picture({ src, className, alt}: PictureProps) {
+function Picture({ src, mobileSrc, className, alt }: PictureProps) {
+    const fallbackSrc = src ?? mobileSrc
 
     return (
-        // serve per non avere una classe con scritto letteralmente "undefined"
         <picture className={[styles.picture, className].filter(Boolean).join(' ')}>
-            <img className={`${styles.img}`} src={src} alt={alt} />
+            {mobileSrc && <source media="(max-width: 727.98px)" srcSet={mobileSrc} />}
+            <img className={styles.img} src={fallbackSrc} alt={alt} />
         </picture>
     )
 }
