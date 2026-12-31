@@ -197,21 +197,10 @@ header.header {
     }
 }
 
-/* reads the url hash and applies styles to the corresponding navigation link */
-/* desktop */
-:global(body:has(#ceremony:target)) .nav a[href="#ceremony"],
-:global(body:has(#reception:target)) .nav a[href="#reception"],
-:global(body:has(#weddinglist:target)) .nav a[href="#weddinglist"],
-:global(body:has(#rspv:target)) .nav a[href="#rspv"],
-:global(body:has(#contacts:target)) .nav a[href="#contacts"] {
+header.header .nav a.active {
     font-weight: $weight-regular;
 }
 
-/* mobile */
-:global(body:has(#ceremony:target)) .container a[href="#ceremony"],
-:global(body:has(#reception:target)) .container a[href="#reception"],
-:global(body:has(#weddinglist:target)) .container a[href="#weddinglist"],
-:global(body:has(#rspv:target)) .container a[href="#rspv"],
-:global(body:has(#contacts:target)) .container a[href="#contacts"] {
+header.header .container a.active {
     @include h1-unicase;
 }

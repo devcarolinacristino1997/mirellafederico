@@ -10,6 +10,10 @@ function Header() {
     const [isScrolled, setIsScrolled] = useState(() => window.scrollY > 20)
     const [sectionBackgroundColor, setSectionBackgroundColor] = useState<string | null>(null)
     const [hasCustomSectionBackground, setHasCustomSectionBackground] = useState(false)
+    const [activeSectionId, setActiveSectionId] = useState('')
+    const getLinkState = (sectionId: string) => activeSectionId === sectionId
+        ? { className: styles.active, 'aria-current': 'location' as const }
+        : {}
     const menuUsesSectionColor = isScrolled && hasCustomSectionBackground && sectionBackgroundColor !== null
     const menuStyle: MenuStyle | undefined = menuUsesSectionColor
         ? { '--menu-background': sectionBackgroundColor }
@@ -53,6 +57,7 @@ function Header() {
                 const { top, bottom } = candidate.getBoundingClientRect()
                 return top <= lastHeaderPixelCenter && bottom > lastHeaderPixelCenter
             })
+            setActiveSectionId(section?.id ?? '')
 
             const sectionColor = section
                 ? getComputedStyle(section).backgroundColor
@@ -107,21 +112,21 @@ function Header() {
                 </button>
                 <nav aria-label="Navigazione mobile">
                     <ul>
-                        <li><a href="#ceremony" onClick={handleMobileNavigationClick}>Cerimonia</a></li>
-                        <li><a href="#reception" onClick={handleMobileNavigationClick}>Ricevimento</a></li>
-                        <li><a href="#weddinglist" onClick={handleMobileNavigationClick}>Lista nozze</a></li>
-                        <li><a href="#rspv" onClick={handleMobileNavigationClick}>Conferma presenza</a></li>
-                        <li><a href="#contacts" onClick={handleMobileNavigationClick}>Contatti</a></li>
+                        <li><a href="#ceremony" {...getLinkState('ceremony')} onClick={handleMobileNavigationClick}>Cerimonia</a></li>
+                        <li><a href="#reception" {...getLinkState('reception')} onClick={handleMobileNavigationClick}>Ricevimento</a></li>
+                        <li><a href="#weddinglist" {...getLinkState('weddinglist')} onClick={handleMobileNavigationClick}>Lista nozze</a></li>
+                        <li><a href="#rspv" {...getLinkState('rspv')} onClick={handleMobileNavigationClick}>Conferma presenza</a></li>
+                        <li><a href="#contacts" {...getLinkState('contacts')} onClick={handleMobileNavigationClick}>Contatti</a></li>
                     </ul>
                 </nav>
             </dialog>
             <nav  aria-label="Navigazione desktop" className={styles.nav}>
                 <ul>
-                    <li><a href="#ceremony" onClick={handleNavigationClick}>Cerimonia</a></li>
-                    <li><a href="#reception" onClick={handleNavigationClick}>Ricevimento</a></li>
-                    <li><a href="#weddinglist" onClick={handleNavigationClick}>Lista nozze</a></li>
-                    <li><a href="#rspv" onClick={handleNavigationClick}>Conferma presenza</a></li>
-                    <li><a href="#contacts" onClick={handleNavigationClick}>Contatti</a></li>
+                    <li><a href="#ceremony" {...getLinkState('ceremony')} onClick={handleNavigationClick}>Cerimonia</a></li>
+                    <li><a href="#reception" {...getLinkState('reception')} onClick={handleNavigationClick}>Ricevimento</a></li>
+                    <li><a href="#weddinglist" {...getLinkState('weddinglist')} onClick={handleNavigationClick}>Lista nozze</a></li>
+                    <li><a href="#rspv" {...getLinkState('rspv')} onClick={handleNavigationClick}>Conferma presenza</a></li>
+                    <li><a href="#contacts" {...getLinkState('contacts')} onClick={handleNavigationClick}>Contatti</a></li>
                 </ul>
             </nav>
         </header>
