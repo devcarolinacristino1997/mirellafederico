@@ -192,9 +192,12 @@ header.header {
 
                 li a {
                     @include body;
+                    transition:
+                        color 0.2s ease-in-out,
+                        text-shadow 0.2s ease-in-out;
 
                     &:hover {
-                        font-weight: $weight-regular;
+                        text-shadow: 0 0 0.51px currentColor;
                     }
                 }
             }
@@ -203,7 +206,7 @@ header.header {
 }
 
 header.header .nav a.active {
-    font-weight: $weight-regular;
+    text-shadow: 0 0 0.51px currentColor;
 }
 
 header.header .container a.active {
