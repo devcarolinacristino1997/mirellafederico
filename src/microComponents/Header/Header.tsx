@@ -11,6 +11,7 @@ function Header() {
     const [sectionBackgroundColor, setSectionBackgroundColor] = useState<string | null>(null)
     const [hasCustomSectionBackground, setHasCustomSectionBackground] = useState(false)
     const [activeSectionId, setActiveSectionId] = useState('')
+    const [isMenuClosing, setIsMenuClosing] = useState(false)
     const getLinkState = (sectionId: string) => activeSectionId === sectionId
         ? { className: styles.active, 'aria-current': 'location' as const }
         : {}
@@ -18,32 +19,70 @@ function Header() {
     const menuStyle: MenuStyle | undefined = menuUsesSectionColor
         ? { '--menu-background': sectionBackgroundColor }
         : undefined
-    const closeMenu = () => { menuRef.current?.close() }
+    const closeMenu = (afterClose?: () => void) => {
+        const menu = menuRef.current
+        if (!menu?.open) {
+            afterClose?.()
+            return
+        }
+
+        setIsMenuClosing(true)
+        const closeDelay = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 150
+        window.setTimeout(() => {
+            menu.close()
+            setIsMenuClosing(false)
+            afterClose?.()
+        }, closeDelay)
+    }
+    const navigateToTarget = (target: HTMLElement, href: string, isMobileNavigation: boolean) => {
+        window.history.pushState(null, '', href)
+
+        if (isMobileNavigation && target.id === 'contacts') {
+            target.scrollIntoView({ behavior: 'smooth' })
+            return
+        }
+
+        const scrollTarget = isMobileNavigation && (target.id === 'ceremony' || target.id === 'reception')
+            ? target.querySelector<HTMLElement>(':scope > div') ?? target
+            : target
+        const targetScroll = isMobileNavigation
+            ? window.scrollY + scrollTarget.getBoundingClientRect().top - (headerRef.current?.getBoundingClientRect().bottom ?? 0) + 1
+            : window.scrollY + target.getBoundingClientRect().bottom - window.innerHeight
+
+        window.scrollTo({ top: Math.max(0, targetScroll), behavior: 'smooth' })
+    }
     const handleNavigationClick = (event: MouseEvent<HTMLAnchorElement>) => {
         const isModifiedClick = event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey
-        const isMobileNavigation = event.currentTarget.closest('dialog') !== null
 
         if (!isModifiedClick && event.currentTarget.hash !== '#contacts') {
             const target = document.getElementById(event.currentTarget.hash.slice(1))
 
             if (target) {
                 event.preventDefault()
-                window.history.pushState(null, '', event.currentTarget.href)
-
-                const scrollTarget = isMobileNavigation && (target.id === 'ceremony' || target.id === 'reception')
-                    ? target.querySelector<HTMLElement>(':scope > div') ?? target
-                    : target
-                const targetScroll = isMobileNavigation
-                    ? window.scrollY + scrollTarget.getBoundingClientRect().top - (headerRef.current?.getBoundingClientRect().bottom ?? 0) + 1
-                    : window.scrollY + target.getBoundingClientRect().bottom - window.innerHeight
-
-                window.scrollTo({ top: Math.max(0, targetScroll), behavior: 'smooth' })
+                navigateToTarget(target, event.currentTarget.href, false)
             }
         }
     }
     const handleMobileNavigationClick = (event: MouseEvent<HTMLAnchorElement>) => {
-        closeMenu()
-        handleNavigationClick(event)
+        const anchor = event.currentTarget
+        const isModifiedClick = event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey
+
+        if (isModifiedClick) {
+            closeMenu()
+            return
+        }
+
+        event.preventDefault()
+        const targetId = anchor.hash.slice(1)
+        const href = anchor.href
+        const closeDelay = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 500
+
+        window.setTimeout(() => {
+            closeMenu(() => {
+                const target = document.getElementById(targetId)
+                if (target) navigateToTarget(target, href, true)
+            })
+        }, closeDelay)
     }
 
     useEffect(() => {
@@ -97,22 +136,29 @@ function Header() {
                 className={styles.menu}
                 aria-haspopup="dialog"
                 aria-controls="menu-mobile"
-                onClick={() => menuRef.current?.showModal()}
+                onClick={() => {
+                    setIsMenuClosing(false)
+                    menuRef.current?.showModal()
+                }}
             >
                 menù
             </button>
             <dialog
                 ref={menuRef}
                 id="menu-mobile"
-                className={`${styles.container} ${menuUsesSectionColor ? styles.lightText : ''}`}
+                className={`${styles.container} ${menuUsesSectionColor ? styles.lightText : ''} ${isMenuClosing ? styles.closing : ''}`}
                 aria-label="Menu di navigazione"
+                onCancel={(event) => {
+                    event.preventDefault()
+                    closeMenu()
+                }}
                 style={menuStyle}
             >
                 <button
                     type="button"
                     className={styles.close}
                     aria-label="Chiudi menu"
-                    onClick={closeMenu}
+                    onClick={() => closeMenu()}
                 >
                     <img src={closeIcon} alt="icona chiudi menu" />
                 </button>
